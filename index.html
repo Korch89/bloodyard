@@ -3,7 +3,7 @@
 	<head>
 <script>
 (() => {
-	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "39d824de99cb", "intro.mp4": "ef41692ebd10"};
+	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "91265bd19b66", "intro.mp4": "ef41692ebd10"};
 	window.fetch = (what, how) => get.call(window, ver[what] ? what + '?v=' + ver[what] : what, how);
 })();
 </script>
@@ -145,7 +145,7 @@ body {
 
 		<script src="index.js?v=e4d23421243b"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":78413224,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":78963272,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
