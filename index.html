@@ -3,7 +3,7 @@
 	<head>
 <script>
 (() => {
-	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "621af4d31299", "intro.mp4": "f43a7e097371"};
+	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "3d323a2bfad0", "korch.mp4": "c89e72f8e8cf", "intro.mp4": "f43a7e097371"};
 	window.fetch = (what, how) => get.call(window, ver[what] ? what + '?v=' + ver[what] : what, how);
 })();
 </script>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		<script src="index.js?v=e9fd494f0ec4"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":97317500,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":99804504,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
