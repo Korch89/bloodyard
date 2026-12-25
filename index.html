@@ -3,7 +3,7 @@
 	<head>
 <script>
 (() => {
-	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "b02baaaf3ca2", "korch.mp4": "c89e72f8e8cf", "intro.mp4": "f43a7e097371"};
+	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "b02baaaf3ca2", "korch.mp4": "c89e72f8e8cf", "intro.mp4": "3000fa948f9f"};
 	window.fetch = (what, how) => get.call(window, ver[what] ? what + '?v=' + ver[what] : what, how);
 })();
 </script>
