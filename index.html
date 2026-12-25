@@ -3,7 +3,7 @@
 	<head>
 <script>
 (() => {
-	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck.1": "a57c2f0eba6a", "index.pck.2": "efde2bf61e15", "korch.mp4": "c89e72f8e8cf", "intro.mp4": "3000fa948f9f"}, parts = ["index.pck.1", "index.pck.2"];
+	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck.1": "0cc9c9b5de2a", "index.pck.2": "d200e54da535", "korch.mp4": "c89e72f8e8cf", "intro.mp4": "3000fa948f9f"}, parts = ["index.pck.1", "index.pck.2"];
 	const one = (what, how) => get.call(window, ver[what] ? what + '?v=' + ver[what] : what, how);
 	window.fetch = (what, how) => what !== 'index.pck' ? one(what, how) : Promise.all(parts.map((p) => one(p, how))).then((all) => {
 		const bad = all.find((r) => !r.ok);
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		<script src="index.js?v=e9fd494f0ec4"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":113130672,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":113135096,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
