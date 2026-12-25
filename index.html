@@ -3,7 +3,7 @@
 	<head>
 <script>
 (() => {
-	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "8b2f220e9884", "intro.mp4": "f43a7e097371"};
+	const get = window.fetch, ver = {"index.wasm": "ff9a6dd12862", "index.pck": "621af4d31299", "intro.mp4": "f43a7e097371"};
 	window.fetch = (what, how) => get.call(window, ver[what] ? what + '?v=' + ver[what] : what, how);
 })();
 </script>
@@ -44,7 +44,7 @@ body {
 }
 
 #status {
-	background-color: #e6ebf2;
+	background-color: #120504;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -99,6 +99,38 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name='robots' content='noindex'>
+<style>
+/* Экран загрузки: афиша целиком, по бокам её же размытое зарево. Картинку game/web/zagruzka.webp и шрифт кладёт build_web.sh. */
+@font-face { font-family: Zagruzka; src: url(zagruzka.ttf?v=bc0abcc660bd); }
+#status { background: #120504; overflow: hidden; justify-content: flex-end; }
+#status::before, #status::after { content: ''; position: absolute; }
+#status::before { inset: -8vmax; background: linear-gradient(#1a0604, transparent 45% 60%, #0a0302 90%), url(zagruzka.webp?v=f6c06a597687) 50% 60% / cover; filter: blur(4vmax) sepia(.7) hue-rotate(-18deg) saturate(2) brightness(.36); }
+#status::after { inset: 0; background: linear-gradient(transparent 70%, rgba(10,3,2,.92) 94%), url(zagruzka.webp?v=f6c06a597687) 50% 0 / auto 100% no-repeat; }
+@media (min-aspect-ratio: 1/1) { #status::after { -webkit-mask: linear-gradient(90deg, transparent calc(50% - 33vh), #000 calc(50% - 25vh) calc(50% + 25vh), transparent calc(50% + 33vh)); mask: linear-gradient(90deg, transparent calc(50% - 33vh), #000 calc(50% - 25vh) calc(50% + 25vh), transparent calc(50% + 33vh)); } }
+@media (max-aspect-ratio: 2/3) { #status::after { background-size: auto, cover; } }
+#status-progress, #zagruzka { z-index: 1; position: relative; bottom: auto; width: min(46vh, 78vw); box-sizing: border-box; }
+#zagruzka { margin: 0 0 1.2vh; font: clamp(14px, 2.5vh, 30px)/1.2 Zagruzka, sans-serif; color: #ffd9a0; text-align: center; text-shadow: 0 .1em 0 #2a0b06, 0 0 .5em #000; }
+#status-progress { -webkit-appearance: none; appearance: none; height: clamp(16px, 3vh, 36px); margin: 0 0 4.5vh; padding: clamp(2px, .45vh, 5px); border: clamp(2px, .35vh, 4px) solid #8d8078; border-color: #a89a90 #6d615b #4a403c #857870; border-radius: 4px; background: #1a0d0a; box-shadow: 0 0 0 2px #1c1210, 0 .6vh 2vh #000; overflow: hidden; }
+#status-progress::-webkit-progress-bar { background: #1a0d0a; }
+#status-progress::-webkit-progress-value { background: linear-gradient(#ff5a3c, #c4160f 45%, #6d0705); }
+#status-progress::-moz-progress-bar { background: linear-gradient(#ff5a3c, #c4160f 45%, #6d0705); }
+#status-notice { margin: 0 2rem 6vh; }
+</style>
+<script>
+// Слова над полоской. Под конец движок занимает браузер на пару секунд, и надпись замирает: поэтому последняя появляется чуть раньше полной полоски.
+document.addEventListener('DOMContentLoaded', () => {
+	const bar = document.getElementById('status-progress'), line = document.createElement('div');
+	line.id = 'zagruzka';
+	bar.before(line);
+	const step = () => {
+		if (!line.isConnected) return;
+		const part = bar.hasAttribute('value') ? bar.value / bar.max : 0;
+		line.textContent = bar.style.display === 'none' ? '' : part < 0.95 ? `Завозим мертвяков: ${Math.floor(part * 100)}%` : 'Толя обувается...';
+		setTimeout(step, 50);
+	};
+	step();
+});
+</script>
 <script>
 // Каждая вкладка держит свою копию файла игрока и при записи стирает чужую, поэтому играет одна.
 // Движок не получает своих файлов, пока вкладка не дождалась очереди: так он и прочтёт уже свежую запись.
